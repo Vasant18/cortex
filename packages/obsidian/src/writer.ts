@@ -23,12 +23,13 @@ export async function writeNotes(client: ObsidianClient, items: WriteItem[], opt
   const skipped = items.filter(i => !fresh.includes(i)).map(i => i.note.sourceId);
 
   const written: string[] = [];
+  const writtenIds: string[] = [];
   const failed: { path: string; status: number }[] = [];
   for (const item of fresh) {
     const { path, content } = renderChatNote(item.note, item.cls);
     const status = await client.putFile(path, content);
-    if (status >= 200 && status < 300) written.push(path);
+    if (status >= 200 && status < 300) { written.push(path); writtenIds.push(item.note.sourceId); }
     else failed.push({ path, status });
   }
-  return { written, skipped, failed };
+  return { written, writtenIds, skipped, failed };
 }

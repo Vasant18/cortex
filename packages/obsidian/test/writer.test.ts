@@ -19,6 +19,13 @@ describe("writeNotes", () => {
     expect(res.skipped).toEqual(["a"]);
     expect(res.written.length).toBe(1);
     expect(client.putFile).toHaveBeenCalledTimes(1);
+    expect(res.writtenIds).toEqual(["b"]);
+  });
+  it("reports writtenIds matching the notes actually written (multi-item)", async () => {
+    const client = stubClient({});                 // empty folder → nothing pre-existing
+    const res = await writeNotes(client, [mkNote("a"), mkNote("b")], { folder: "06 AI Chats" });
+    expect(res.writtenIds.sort()).toEqual(["a", "b"]);
+    expect(res.skipped).toEqual([]);
   });
   it("records failures (non-2xx)", async () => {
     const client = stubClient({});
