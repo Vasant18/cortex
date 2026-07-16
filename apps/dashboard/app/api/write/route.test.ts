@@ -29,4 +29,26 @@ describe("writeHandler", () => {
     });
     expect(removed).toEqual(["a"]);                        // "b" was skipped → stays in queue
   });
+
+  it("writes the EDITED classification when edits are provided for an approved id", async () => {
+    let received: any[] = [];
+    const applied: { id: string; tags: string[] }[] = [];
+    const writer = vi.fn(async (items: any[]) => {
+      received = items;
+      return { written: items.map(i => `06 AI Chats/${i.note.sourceId}.md`), writtenIds: items.map(i => i.note.sourceId), skipped: [], failed: [] };
+    });
+    const items = [mk("a")];
+    const editedCls = { domainTags: ["domain/edited"], takeaways: [], promoteTarget: "MOC/Edited", summary: "s", confidence: 1 };
+    await writeHandler({ sourceIds: ["a"], edits: { a: editedCls } }, {
+      getItems: () => items,
+      remove: () => {},
+      applyEdit: (id: string, cls: any) => { applied.push({ id, tags: cls.domainTags }); },
+      writeNotes: writer, folder: "06 AI Chats",
+    });
+    // the items passed to writeNotes carry the EDITED classification, not the original
+    expect(received[0].cls.domainTags).toEqual(["domain/edited"]);
+    expect(received[0].cls.promoteTarget).toBe("MOC/Edited");
+    // the edit was also persisted via applyEdit (Session.update wiring)
+    expect(applied).toEqual([{ id: "a", tags: ["domain/edited"] }]);
+  });
 });
