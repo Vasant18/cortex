@@ -1,0 +1,3 @@
+{ "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "jsx": "preserve", "module": "ESNext", "moduleResolution": "Bundler", "noEmit": true, "types": ["node", "react"] },
+  "include": ["app", "lib", "next-env.d.ts"] }

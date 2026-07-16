@@ -1,0 +1,18 @@
+{
+  "name": "@cortex/dashboard",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "test": "vitest run" },
+  "dependencies": {
+    "@cortex/core": "workspace:*",
+    "@cortex/adapters": "workspace:*",
+    "@cortex/classifier": "workspace:*",
+    "@cortex/obsidian": "workspace:*",
+    "next": "^15.0.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "undici": "^6.19.0"
+  },
+  "devDependencies": { "@types/react": "^18.3.0" }
+}
