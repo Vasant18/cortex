@@ -2,7 +2,18 @@ type Val = string | number | boolean | string[];
 
 function scalar(v: string | number | boolean): string {
   if (typeof v !== "string") return String(v);
-  return /[:#\[\]{}",]|^\s|\s$/.test(v) ? `"${v.replace(/"/g, '\\"')}"` : v;
+  const needsQuote =
+    /[:#\[\]{}",]|^\s|\s$/.test(v) ||
+    /[\n\r]/.test(v) ||
+    v === "" ||
+    /^-?\d+(\.\d+)?$/.test(v) ||
+    /^(true|false|yes|no|null|~)$/i.test(v);
+  if (!needsQuote) return v;
+  const escaped = v
+    .replace(/"/g, '\\"')
+    .replace(/\n/g, "\\n")
+    .replace(/\r/g, "\\r");
+  return `"${escaped}"`;
 }
 
 export function serializeFrontmatter(fields: Record<string, Val>): string {
