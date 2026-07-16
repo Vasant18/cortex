@@ -47,6 +47,23 @@ export class ObsidianClient {
     const r = await this.f(this.vaultUrl(path), { headers: this.headers() });
     return r.ok ? await r.text() : "";
   }
+  // Strict variants distinguish "genuinely empty/absent" (404) from a transient
+  // error (401/500/etc). Used by the dedup scan so a transient failure can't
+  // silently yield a partial existing-id set and let duplicate writes through.
+  async listFolderStrict(folder: string): Promise<string[]> {
+    const enc = folder.split("/").map(encodeURIComponent).join("/");
+    const r = await this.f(`${this.base}/vault/${enc}/`, { headers: this.headers() });
+    if (r.status === 404) return [];
+    if (!r.ok) throw new Error(`listFolder failed: ${r.status}`);
+    const data = await r.json() as { files?: string[] };
+    return data.files ?? [];
+  }
+  async readFileStrict(path: string): Promise<string> {
+    const r = await this.f(this.vaultUrl(path), { headers: this.headers() });
+    if (r.status === 404) return "";
+    if (!r.ok) throw new Error(`readFile failed: ${r.status}`);
+    return await r.text();
+  }
   async putFile(path: string, content: string): Promise<number> {
     const r = await this.f(this.vaultUrl(path), {
       method: "PUT", headers: this.headers({ "Content-Type": "text/markdown" }), body: content,

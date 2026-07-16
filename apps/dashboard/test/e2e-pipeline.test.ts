@@ -17,7 +17,7 @@ describe("full pipeline", () => {
     const writer = async (sel: any[]) => {
       // exercise the real template via a minimal client stub
       const { writeNotes } = await import("@cortex/obsidian");
-      const client = { listFolder: async () => [], readFile: async () => "", putFile: put } as any;
+      const client = { listFolder: async () => [], readFile: async () => "", listFolderStrict: async () => [], readFileStrict: async () => "", putFile: put } as any;
       return writeNotes(client, sel, { folder: "06 AI Chats" });
     };
     const res = await writeHandler({ sourceIds: ["c1"] }, { getItems: () => items, remove: () => {}, writeNotes: writer, folder: "06 AI Chats" });

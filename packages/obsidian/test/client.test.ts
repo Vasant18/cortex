@@ -25,4 +25,27 @@ describe("ObsidianClient", () => {
     const c = new ObsidianClient({ baseUrl: "https://x", apiKey: "K", fetchImpl: fakeFetch(200) });
     expect(await c.health()).toBe(true);
   });
+
+  it("listFolderStrict returns files on 200", async () => {
+    const c = new ObsidianClient({ baseUrl: "https://x", apiKey: "K", fetchImpl: fakeFetch(200, { files: ["a.md"] }) });
+    expect(await c.listFolderStrict("06 AI Chats")).toEqual(["a.md"]);
+  });
+  it("listFolderStrict returns [] on 404 (genuinely empty folder)", async () => {
+    const c = new ObsidianClient({ baseUrl: "https://x", apiKey: "K", fetchImpl: fakeFetch(404) });
+    expect(await c.listFolderStrict("06 AI Chats")).toEqual([]);
+  });
+  it("listFolderStrict THROWS on transient non-OK (e.g. 500) rather than silently returning []", async () => {
+    const c = new ObsidianClient({ baseUrl: "https://x", apiKey: "K", fetchImpl: fakeFetch(500) });
+    await expect(c.listFolderStrict("06 AI Chats")).rejects.toThrow(/listFolder failed: 500/);
+  });
+  it("readFileStrict returns text on 200", async () => {
+    const c = new ObsidianClient({ baseUrl: "https://x", apiKey: "K", fetchImpl: fakeFetch(200, "body") });
+    expect(await c.readFileStrict("06 AI Chats/a.md")).toBe("body");
+  });
+  it("readFileStrict returns '' on 404 (file gone) but THROWS on 401/500", async () => {
+    const c404 = new ObsidianClient({ baseUrl: "https://x", apiKey: "K", fetchImpl: fakeFetch(404) });
+    expect(await c404.readFileStrict("06 AI Chats/a.md")).toBe("");
+    const c401 = new ObsidianClient({ baseUrl: "https://x", apiKey: "K", fetchImpl: fakeFetch(401) });
+    await expect(c401.readFileStrict("06 AI Chats/a.md")).rejects.toThrow(/readFile failed: 401/);
+  });
 });
