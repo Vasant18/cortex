@@ -1,0 +1,8 @@
+{
+  "name": "@cortex/classifier",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "scripts": { "build": "tsc -p tsconfig.json", "test": "vitest run" },
+  "dependencies": { "@cortex/core": "workspace:*", "@anthropic-ai/sdk": "^0.27.0" }
+}
