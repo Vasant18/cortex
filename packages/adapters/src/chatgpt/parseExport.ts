@@ -15,8 +15,9 @@ function orderedMessages(mapping: Record<string, Node>): { role: string; text: s
   // follow first child chain (linear transcript)
   while (cursor) {
     const m = cursor.message;
-    if (m && m.author?.role && m.content?.parts) {
-      const text = m.content.parts.filter((p: unknown) => typeof p === "string").join("\n").trim();
+    if (m && m.author?.role) {
+      const parts = Array.isArray(m.content?.parts) ? m.content.parts : [];
+      const text = parts.filter((p: unknown) => typeof p === "string").join("\n").trim();
       if (text) out.push({ role: m.author.role, text });
     }
     const nextId: string | undefined = cursor.children[0];

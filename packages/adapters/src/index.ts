@@ -1,1 +1,1 @@
-export * from "./chatgpt/parseExport.js";
+export * as chatgpt from "./chatgpt/index.js";
