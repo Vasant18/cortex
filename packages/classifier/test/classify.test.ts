@@ -17,4 +17,11 @@ describe("classify", () => {
     expect(cls.domainTags).toEqual([]);
     expect(cls.summary).toBe("Rate limiter");
   });
+  it("falls back to unclassified when the LLM call rejects", async () => {
+    const fake = async () => { throw new Error("network down"); };
+    const cls = await classify(note, { apiKey: "K", client: fake });
+    expect(cls.confidence).toBe(0);
+    expect(cls.summary).toBe("Rate limiter");
+    expect(cls.domainTags).toEqual([]);
+  });
 });

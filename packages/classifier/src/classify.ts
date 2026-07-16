@@ -19,8 +19,8 @@ export async function classify(note: NormalizedNote, opts: ClassifyOpts): Promis
   const model = opts.model ?? "claude-haiku-4-5-20251001";
   const llm = opts.client ?? (await anthropicClient(opts.apiKey, model));
   const { system, user } = buildClassifyPrompt(note, opts.vocab ?? []);
-  const raw = await llm({ system, user });
   try {
+    const raw = await llm({ system, user });
     const jsonStr = raw.trim().replace(/^```(?:json)?/, "").replace(/```$/, "").trim();
     return ClassificationSchema.parse(JSON.parse(jsonStr));
   } catch {
