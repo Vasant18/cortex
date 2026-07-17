@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
-import { ingestHandler } from "../app/api/ingest/route.js";
-import { writeHandler } from "../app/api/write/route.js";
+import { ingestHandler } from "../lib/ingest.js";
+import { writeHandler } from "../lib/write.js";
 
 const json = [{ title: "Rate limiter", create_time: 1768435200, conversation_id: "c1",
   mapping: { root: { id: "root", message: null, parent: null, children: ["a"] },

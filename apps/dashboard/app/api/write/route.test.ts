@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { writeHandler } from "./route.js";
+import { writeHandler } from "../../../lib/write.js";
 
 const mk = (id: string) => ({ note: { sourceId: id, source: "chatgpt", title: id, date: "2026-07-14", type: "chat", body: "x", media: [], links: [], raw: {} }, cls: { domainTags: [], takeaways: [], promoteTarget: null, summary: "s", confidence: 1 } }) as any;
 

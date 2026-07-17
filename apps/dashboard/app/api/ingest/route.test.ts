@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { ingestHandler } from "./route.js";
+import { ingestHandler } from "../../../lib/ingest.js";
 
 const fakeClassify = async (note: any) => ({ domainTags: ["domain/ai"], takeaways: [], promoteTarget: null, summary: note.title, confidence: 0.8 });
 
